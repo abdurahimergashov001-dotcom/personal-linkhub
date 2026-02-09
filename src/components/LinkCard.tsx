@@ -10,48 +10,56 @@ interface LinkCardProps {
 }
 
 export default function LinkCard({ link, index }: LinkCardProps) {
-    const Icon = (LucideIcons as any)[link.iconName] || LucideIcons.ExternalLink;
-
-    const isUrgent = (link.category === "URGENT");
+    const Icon = (LucideIcons as any)[link.iconName] || LucideIcons.Link;
 
     return (
         <motion.div
-            initial={{ x: -100, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ delay: index * 0.1, type: "spring", stiffness: 200 }}
-            className="w-full mb-6"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.08, ease: "easeOut", duration: 0.5 }}
+            className="w-full mb-4 group"
         >
             <a
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`
-          flex flex-col p-6 border-4 transition-all duration-100
-          ${isUrgent
-                        ? 'bg-brand-red border-white marketing-shadow-white animate-[pulse-red_1.5s_infinite]'
-                        : 'bg-black border-white marketing-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none'}
-        `}
+                className="
+          flex items-center p-5 
+          glass-card 
+          group-hover:border-blue-200 group-hover:bg-white
+          active:scale-[0.99]
+          relative overflow-hidden
+        "
             >
-                <div className="flex items-center gap-4 mb-2">
-                    <div className={`p-2 ${isUrgent ? 'bg-white text-black' : 'bg-brand-red text-white'}`}>
-                        <Icon size={28} strokeWidth={3} />
+                {/* Soft Background Accent (Hidden by default, shown on hover) */}
+                <div
+                    className="absolute inset-0 bg-gradient-to-r from-blue-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                />
+
+                <div className="relative z-10 flex items-center justify-between w-full">
+                    <div className="flex items-center gap-5">
+                        <div
+                            className="p-2.5 rounded-lg bg-slate-50 text-slate-500 group-hover:text-blue-600 group-hover:bg-blue-50 transition-colors duration-300"
+                        >
+                            <Icon size={22} strokeWidth={1.5} />
+                        </div>
+
+                        <div className="flex flex-col">
+                            <span className="font-semibold text-slate-800 tracking-tight group-hover:text-blue-700 transition-colors">
+                                {link.title}
+                            </span>
+                            {link.description && (
+                                <span className="text-sm text-slate-500 font-medium mt-0.5 group-hover:text-slate-600 transition-colors">
+                                    {link.description}
+                                </span>
+                            )}
+                        </div>
                     </div>
-                    <h3 className={`text-xl md:text-2xl font-black italic tracking-tighter ${isUrgent ? 'text-white' : 'text-white'}`}>
-                        {link.title}
-                    </h3>
+
+                    <div className="text-slate-300 group-hover:text-blue-400 transform group-hover:translate-x-1 transition-all duration-300">
+                        <LucideIcons.ChevronRight size={20} />
+                    </div>
                 </div>
-
-                {link.description && (
-                    <p className={`text-sm font-bold ${isUrgent ? 'text-black/80' : 'text-white/60'}`}>
-                        {link.description}
-                    </p>
-                )}
-
-                {isUrgent && (
-                    <div className="absolute top-2 right-2 bg-black text-white px-2 py-0.5 text-[10px] font-black animate-blink">
-                        HOT REWARD
-                    </div>
-                )}
             </a>
         </motion.div>
     );

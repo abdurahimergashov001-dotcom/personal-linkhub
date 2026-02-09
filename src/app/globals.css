@@ -1,82 +1,56 @@
 @import "tailwindcss";
 
 :root {
-  --background: #000000;
-  --foreground: #ffffff;
-  --brand-red: #FF0000;
+  --background: #F8FAFC;
+  --foreground: #1E293B;
+  --primary: #3b82f6;
+  --secondary: #64748B;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: 'Inter', sans-serif;
-  font-weight: 800;
-  /* Defaulting to heavy for aggressive look */
-  text-transform: uppercase;
+  font-family: 'Inter', system-ui, sans-serif;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
 }
 
 @theme {
-  --color-brand-red: #FF0000;
+  --font-inter: 'Inter', sans-serif;
 }
 
 @layer utilities {
-  .aggressive-border {
-    border: 3px solid white;
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md shadow-sm border border-slate-200/60 rounded-xl transition-all duration-300;
   }
 
-  .aggressive-bg {
-    background: linear-gradient(135deg, #FF0000 0%, #880000 100%);
+  .glass-card:hover {
+    @apply shadow-md transform -translate-y-[2px] border-blue-100;
   }
 
-  .marketing-shadow {
-    box-shadow: 10px 10px 0px #FF0000;
+  .text-balance {
+    text-wrap: balance;
   }
 
-  .marketing-shadow-white {
-    box-shadow: 5px 5px 0px white;
-  }
-
-  .animate-blink {
-    animation: blink 0.5s step-start infinite;
-  }
-
-  .pulse-red {
-    animation: pulse-red 1s infinite cubic-bezier(0.66, 0, 0, 1);
+  /* Soft Gradient Animation */
+  .bg-gradient-animate {
+    background: linear-gradient(-45deg, #eff6ff, #f0fdfa, #fdf4ff, #fff7ed);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
   }
 }
 
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-@keyframes pulse-red {
+@keyframes gradientBG {
   0% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
+    background-position: 0% 50%;
   }
 
-  70% {
-    transform: scale(1.05);
-    box-shadow: 0 0 0 15px rgba(255, 0, 0, 0);
+  50% {
+    background-position: 100% 50%;
   }
 
   100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
+    background-position: 0% 50%;
   }
-}
-
-.bg-danger-stripes {
-  background: repeating-linear-gradient(45deg,
-      #FF0000,
-      #FF0000 10px,
-      #000000 10px,
-      #000000 20px);
-}
-
-.glitch-text {
-  text-shadow: 2px 2px #FF0000, -2px -2px #00FFFF;
 }

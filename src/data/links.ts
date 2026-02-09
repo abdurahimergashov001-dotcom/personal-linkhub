@@ -1,53 +1,54 @@
 import { ProfileData } from '../lib/types';
 
 export const profileData: ProfileData = {
-    name: "Ergashov Abdurahim", // Yangilangan ism
-    username: "KING OF DESIGN",
-    status: "🚀 2 SLOTS LEFT THIS MONTH",
-    bio: "I help visionary founders build category-defining products. 100+ projects delivered. $50M+ revenue generated for clients.",
-    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=Marketing&mood[]=happy",
+    name: "Abdurahim Ergashov",
+    username: "@abdurahim_design",
+    status: "Available for new projects",
+    bio: "Product Designer & Frontend Developer crafting intuitive digital experiences with precision and passion.",
+    avatarUrl: "https://api.dicebear.com/7.x/notionists/svg?seed=Abdurahim&backgroundColor=e5e7eb",
     links: [
         {
             id: "1",
-            title: "YES! I WANT TO SCALE MY BUSINESS",
-            description: "Book a 15-min strategy audit. Limited availability.",
-            url: "https://calendly.com/strategy",
-            iconName: "Zap",
-            accentColor: "#FF0000",
+            title: "Portfolio",
+            description: "Selected works and case studies.",
+            url: "https://yourportfolio.com",
+            iconName: "Briefcase",
+            accentColor: "#2563EB", // Royal Blue
             isFeatured: true,
-            category: "URGENT"
+            category: "Work"
         },
         {
             id: "2",
-            title: "FREE MASTERCLASS: 0 TO $10K/MO",
-            description: "Join 5,000+ students on the journey to freedom.",
-            url: "https://webinar.com",
-            iconName: "PlayCircle",
-            accentColor: "#FFFFFF",
-            category: "FREE VALUE"
+            title: "Latest Projects",
+            description: "Explore my recent development experiments.",
+            url: "https://github.com/abdurahimergashov001",
+            iconName: "Code",
+            accentColor: "#10B981", // Emerald Green
+            category: "Work"
         },
         {
             id: "3",
-            title: "MY PROJECT PORTFOLIO (TOP 1%)",
-            description: "See the work that generated millions in revenue.",
-            url: "https://behance.net",
-            iconName: "Target",
-            accentColor: "#FF0000",
-            category: "PROOF"
+            title: "Design Process",
+            description: "Insights into my workflow and methodology.",
+            url: "https://medium.com",
+            iconName: "PenTool",
+            accentColor: "#8B5CF6", // Violet
+            category: "Thoughts"
         },
         {
             id: "4",
-            title: "JOIN THE INNER CIRCLE (TELEGRAM)",
-            description: "Daily alpha on design, tech, and marketing.",
-            url: "https://t.me/channel",
-            iconName: "Send",
-            accentColor: "#FFFFFF",
-            category: "COMMUNITY"
+            title: "Contact Me",
+            description: "Let's discuss your next big idea.",
+            url: "mailto:contact@example.com",
+            iconName: "Mail",
+            accentColor: "#F59E0B", // Amber
+            category: "Connect"
         }
     ],
     socials: [
-        { platform: "TWITTER", url: "https://twitter.com", iconName: "Twitter" },
-        { platform: "INSTAGRAM", url: "https://instagram.com", iconName: "Instagram" },
-        { platform: "LINKEDIN", url: "https://linkedin.com", iconName: "Linkedin" },
+        { platform: "GitHub", url: "https://github.com", iconName: "Github" },
+        { platform: "LinkedIn", url: "https://linkedin.com", iconName: "Linkedin" },
+        { platform: "Instagram", url: "https://instagram.com", iconName: "Instagram" },
+        { platform: "Twitter", url: "https://twitter.com", iconName: "Twitter" },
     ]
 };

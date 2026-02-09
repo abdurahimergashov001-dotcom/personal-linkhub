@@ -1,7 +1,7 @@
 "use client";
 
-import { Share2 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
+import { Copy, Share2 } from "lucide-react";
 import { useState } from "react";
 
 export default function ShareButton() {
@@ -12,7 +12,7 @@ export default function ShareButton() {
             try {
                 await navigator.share({
                     title: "Personal Link Hub",
-                    text: "Check out my digital resources!",
+                    text: "Check out my digital portfolio!",
                     url: window.location.href,
                 });
             } catch (error) {
@@ -26,29 +26,28 @@ export default function ShareButton() {
     };
 
     return (
-        <div className="fixed top-8 right-8 z-50">
+        <div className="absolute top-6 right-6 z-50">
             <motion.button
                 onClick={handleShare}
-                whileHover={{ scale: 1.05, backgroundColor: "rgba(255,255,255,0.1)" }}
+                whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="relative p-3.5 glass rounded-2xl flex items-center gap-2 group"
+                className="
+          p-2 rounded-full 
+          bg-white shadow-sm border border-slate-100 
+          hover:bg-slate-50 hover:border-slate-200 hover:shadow-md 
+          transition-all duration-300
+          text-slate-500 hover:text-blue-600
+        "
+                aria-label="Share"
             >
-                <Share2 size={20} className="text-white/70 group-hover:text-white transition-colors" />
-                <span className="text-white/50 group-hover:text-white text-sm font-medium transition-colors hidden sm:inline">Share</span>
+                {copied ? <Copy size={20} className="text-emerald-500" /> : <Share2 size={20} />}
             </motion.button>
 
-            <AnimatePresence>
-                {copied && (
-                    <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 10 }}
-                        className="absolute top-full mt-3 right-0 px-4 py-2 glass rounded-lg text-xs font-medium text-accent-cyan whitespace-nowrap"
-                    >
-                        Copied to clipboard!
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            {copied && (
+                <span className="absolute top-12 right-0 text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-1 rounded shadow-sm whitespace-nowrap">
+                    Copied!
+                </span>
+            )}
         </div>
     );
 }
